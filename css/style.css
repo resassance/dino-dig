@@ -89,7 +89,6 @@ h1 {
     gap: 8px;
 }
 
-/* ── Новый HUD уровня: значок уровня + карточка цели ── */
 .level-hud {
     display: flex;
     flex-wrap: wrap;
@@ -187,7 +186,6 @@ h1 {
     transition: width 0.3s ease;
 }
 
-/* ── Чипы-статы: ходы / очки / инструменты ── */
 .stats-chips {
     display: flex;
     flex-wrap: wrap;
@@ -450,8 +448,6 @@ canvas {
     justify-content: flex-end;
     padding: 0 14px;
     z-index: 200;
-    /* Сама полоса — невидимая и "прозрачная" для кликов (иначе перекрывала бы
-       контент под собой на всю ширину колонки), кликабельна только кнопка. */
     pointer-events: none;
 }
 
@@ -459,9 +455,6 @@ canvas {
     pointer-events: auto;
 }
 
-/* ── Нижний бар навигации: Карта / Музей ──────────────────────────────
-   Тематическое оформление (кость + янтарные тона, как весь остальной UI),
-   активная вкладка "подсвечивается" и увеличивается. */
 .bottom-nav {
     position: fixed;
     left: 0;
@@ -528,7 +521,6 @@ img.bottom-nav-icon-img {
     letter-spacing: 0.2px;
 }
 
-/* Активная вкладка: приподнимается, увеличивается и мягко светится золотом */
 .bottom-nav-btn.active {
     background: linear-gradient(160deg, #8c5e38, #5c3a1b);
     border-color: #ffd700;
@@ -548,16 +540,12 @@ img.bottom-nav-icon-img {
     100% { transform: scale(1) rotate(0deg); }
 }
 
-/* ── Верхняя панель уровня: кнопка паузы ── */
 .game-topbar {
     display: flex;
     align-items: center;
     width: 100%;
 }
 
-/* Кнопка паузы (в игре) и кнопка настроек (main-nav) — одна и та же круглая
-   иконка-кнопка, зеркально расположенная: пауза слева в своей панели, а
-   настройки справа в своей — см. .main-nav { justify-content: flex-end }. */
 .pause-btn {
     width: 40px;
     height: 40px;
@@ -587,11 +575,6 @@ img.bottom-nav-icon-img {
     line-height: 1;
 }
 
-/* Заглушка иконки паузы по умолчанию — две амбер-палочки в тон интерфейсу,
-   а не эмодзи ⏸️ (в большинстве шрифтов рисуется цветным синим квадратом,
-   который не вписывается в круглую кнопку и выбивается из цветовой схемы).
-   Если положить свой файл по ASSETS.uiIcons.pause — эта заглушка заменится
-   на картинку (см. mountCustomIcon в main.js), а не наоборот. */
 .pause-icon-fallback {
     gap: 4px;
 }
@@ -613,7 +596,6 @@ img.settings-icon-img {
     height: 20px;
 }
 
-/* ── Меню паузы ── */
 .pause-card {
     width: 300px;
 }
@@ -640,7 +622,6 @@ img.settings-icon-img {
     transition: transform 0.15s cubic-bezier(.34,1.56,.64,1), border-color 0.15s ease, background 0.15s ease;
 }
 
-/* По требованию: увеличение по наведению/нажатию, без сдвига в сторону */
 .pause-menu-btn:hover {
     border-color: #8c5e38;
     background: #3d2817;
@@ -676,7 +657,6 @@ img.settings-icon-img {
     border-color: #e05a5a;
 }
 
-/* ── Подтверждение действия в меню паузы (своя модалка вместо confirm()) ── */
 .pause-confirm-card {
     width: 300px;
     text-align: center;
@@ -723,12 +703,6 @@ img.settings-icon-img {
     box-shadow: 0 6px 18px rgba(224, 90, 90, 0.45);
 }
 
-/* ── Необязательный кастомный фон игры ──────────────────────────────────
-   Если ASSETS.background успешно загрузился (см. main.js), поверх обычного
-   тёмного градиента body показывается картинка, но затухающая в этот же
-   тон книзу экрана — там, где игровое поле и основной контент остаются
-   нетронутыми. Пока картинки нет — слой невидим (opacity: 0), ничего не
-   меняется по сравнению с обычным фоном body. */
 .custom-bg-layer {
     position: fixed;
     inset: 0;
@@ -1061,7 +1035,6 @@ img.settings-icon-img {
     display: none !important;
 }
 
-/* ── Вкладки динозавров в музее ── */
 .museum-dino-tabs {
     display: flex;
     gap: 8px;
@@ -1124,7 +1097,6 @@ img.settings-icon-img {
     color: #ffd700;
 }
 
-/* ── Заголовок динозавра ── */
 .museum-dino-header {
     background: #1e130a;
     border: 2px solid #3d2817;
@@ -1192,13 +1164,6 @@ img.settings-icon-img {
     white-space: nowrap;
 }
 
-/* ── Слоты костей ──────────────────────────────────────────────────────
-   Раньше было жёстко repeat(5, 1fr): на узких экранах контент слота (эмодзи
-   + подпись #N) не давал колонке сжаться меньше своего "минимального"
-   размера, и 5-я/10-я кость вылезали за экран. Теперь колонки сами решают,
-   сколько их поместится в ряд (auto-fit) в пределах разумного диапазона
-   размера (minmax) — на узком экране ряд станет короче (3-4 в ряд) и
-   лишнее аккуратно переносится на следующую строку, а не обрезается. */
 .bones-slots-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
@@ -1226,7 +1191,6 @@ img.bone-icon {
     margin-top: 4px;
 }
 
-/* ── Модальное окно сборки ── */
 .dino-modal-overlay {
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
@@ -1312,7 +1276,6 @@ img.bone-icon {
     margin-bottom: 10px;
 }
 
-/* ── Карта уровней ── */
 #mapScreen {
     width: 100%;
     max-width: 100%;
@@ -1434,14 +1397,11 @@ img.level-node-icon-img {
     50% { box-shadow: 0 0 22px rgba(255, 215, 0, 0.8); }
 }
 
-/* ── На широких экранах (ПК) слоты костей заметно крупнее, но иконка внутри
-   раньше оставалась мелкой фиксированного размера — увеличиваем её тоже. ── */
 @media (min-width: 600px) {
     .bone-icon { font-size: 52px; }
     img.bone-icon { max-width: 72px; max-height: 72px; }
 }
 
-/* ── Адаптив для узких экранов: не даём элементам наезжать друг на друга ── */
 @media (max-width: 420px) {
     body { padding-top: 8px; }
 

@@ -5,12 +5,6 @@ import { setDinoLanguage, ASSETS } from './config.js';
 import { t, getLang, setLang, onLangChange } from './i18n.js';
 import { createImgOrEmoji, loadImage } from './utils/AssetLoader.js';
 
-// ── Требования Yandex Games: без нативных контекстных меню, тултипов и
-// блокирующих браузерных диалогов (alert/confirm/prompt) ────────────────────
-// Тултипы по наведению (атрибут title) убраны из разметки — этого хватает,
-// т.к. мы нигде не проставляем title через JS. Контекстное меню/drag-иллюзия
-// картинок и блокирующие диалоги отключаем на уровне всего документа —
-// раньше это было запрещено только на канвасе.
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('dragstart', e => e.preventDefault());
 window.alert = () => {};
@@ -76,10 +70,6 @@ window.addEventListener('switchTab', (e) => {
     }
 });
 
-// ── Локализация ───────────────────────────────────────────────────────────
-// Все статические подписи помечены атрибутом data-i18n — один общий проход
-// по ним обновляет весь интерфейс сразу. Подписи по наведению (title) больше
-// нигде не используются (требование Yandex Games — без нативных тултипов).
 function applyStaticTranslations() {
     document.querySelectorAll('[data-i18n]').forEach(el => {
         el.textContent = t(el.dataset.i18n);
@@ -126,7 +116,6 @@ settingsOverlay?.addEventListener('click', (e) => {
 btnLangRu?.addEventListener('click', () => setLang('ru'));
 btnLangEn?.addEventListener('click', () => setLang('en'));
 
-// ── Пауза во время уровня ────────────────────────────────────────────────
 const btnPause = document.getElementById('btnPause');
 const pauseOverlay = document.getElementById('pauseOverlay');
 const btnPauseResume = document.getElementById('btnPauseResume');
@@ -151,9 +140,6 @@ pauseOverlay?.addEventListener('click', (e) => {
     if (e.target === pauseOverlay) closePauseMenu();
 });
 
-// Каждое действие меню паузы, кроме "Продолжить", необратимо (прогресс
-// попытки уровня теряется) — поэтому сначала спрашиваем подтверждение своим
-// модальным окном (нативный confirm() запрещён требованиями Yandex Games).
 const pauseConfirmOverlay = document.getElementById('pauseConfirmOverlay');
 const btnPauseConfirmOk = document.getElementById('btnPauseConfirmOk');
 const btnPauseConfirmCancel = document.getElementById('btnPauseConfirmCancel');
@@ -191,15 +177,10 @@ btnPauseGiveUp?.addEventListener('click', () => askPauseConfirm(() => game.pause
 
 onLangChange(() => refreshLanguage());
 
-// Применяем язык сразу при загрузке (сохранённый выбор, либо язык окружения платформы,
-// либо русский по умолчанию — см. src/i18n.js)
 setDinoLanguage(getLang());
 applyStaticTranslations();
 updateLangButtons();
 
-// ── Кастомные иконки интерфейса ──────────────────────────────────────────
-// Настройки/карта/музей — по умолчанию эмодзи; если положить файл по пути
-// из ASSETS.uiIcons, он подхватится автоматически (см. AssetLoader.js).
 function mountIcon(slotId, path, fallbackEmoji, extraClass) {
     const slot = document.getElementById(slotId);
     if (!slot) return;
@@ -207,11 +188,6 @@ function mountIcon(slotId, path, fallbackEmoji, extraClass) {
     slot.replaceChildren(node);
 }
 
-// Пауза — особый случай: заглушка по умолчанию нарисована на CSS (две
-// амбер-палочки), а не эмодзи ⏸️ (в большинстве шрифтов это цветной синий
-// квадрат, выбивающийся из круглой кнопки и цветовой схемы — см. скрин бага).
-// Поэтому здесь НЕ используем текстовый emoji-фолбэк: если своей картинки
-// нет или она не загрузилась — просто оставляем CSS-заглушку как есть.
 function mountCustomIcon(slotId, path) {
     const slot = document.getElementById(slotId);
     if (!slot || !path) return;
@@ -231,11 +207,6 @@ mountIcon('settingsIconSlot', ASSETS.uiIcons.settings, '⚙️', 'ui-icon-img se
 mountIcon('mapIconSlot', ASSETS.uiIcons.map, '🗺️', 'ui-icon-img bottom-nav-icon-img');
 mountIcon('museumIconSlot', ASSETS.uiIcons.museum, '🏛️', 'ui-icon-img bottom-nav-icon-img');
 
-// ── Кастомный фон игры (необязательно) ───────────────────────────────────
-// Если ASSETS.background существует и грузится — показываем его поверх
-// обычного тёмного градиента body, но с плавным затуханием в этот же
-// градиент к низу экрана (там, где игровое поле и основной контент) — см.
-// .custom-bg-layer в style.css. Нет файла — просто ничего не меняется.
 (function initCustomBackground() {
     const layer = document.getElementById('customBgLayer');
     if (!layer || !ASSETS.background) return;
@@ -251,9 +222,6 @@ mountIcon('museumIconSlot', ASSETS.uiIcons.museum, '🏛️', 'ui-icon-img botto
     else entry.img.addEventListener('load', apply, { once: true });
 })();
 
-// ── Yandex Games SDK (через platform-bridge.js, см. index.html) ──────────────
-// Bridge сам определяет платформу (Yandex / CrazyGames / Telegram / standalone)
-// и молча становится no-op вне известных площадок — безопасно вызывать всегда.
 (async () => {
     const bridge = window.Bridge;
     if (!bridge) return;
@@ -263,7 +231,5 @@ mountIcon('museumIconSlot', ASSETS.uiIcons.museum, '🏛️', 'ui-icon-img botto
         onResume: () => game.resume()
     });
 
-    // Сообщаем платформе, что игра прогружена и видна игроку — обязательный вызов
-    // сразу после того, как интерфейс отрисован и с игрой уже можно взаимодействовать.
     requestAnimationFrame(() => bridge.notifyGameReady());
 })();

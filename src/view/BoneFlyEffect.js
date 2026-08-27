@@ -2,12 +2,9 @@ import { ASSETS } from '../config.js';
 import { getReadyImage } from '../utils/AssetLoader.js';
 
 /**
- * Анимация получения кости: появляется крупно почти на всё поле с лёгкой тряской,
- * затем улетает вверх к вкладке "Музей".
- *
- * @param {HTMLElement} layerEl  - слой поверх канваса (position:absolute, той же величины)
- * @param {HTMLElement} targetEl - куда улетает кость (например, кнопка вкладки "Музей")
- * @param {number} count         - сколько костей анимировать (последовательно, с небольшой задержкой)
+ * @param {HTMLElement} layerEl
+ * @param {HTMLElement} targetEl
+ * @param {number} count
  */
 export function spawnBoneFly(layerEl, targetEl, count = 1) {
     if (!layerEl || !targetEl || count <= 0) return;
@@ -43,7 +40,6 @@ function spawnOne(layerEl, targetEl) {
     el.style.top = `${startY}px`;
 
     layerEl.appendChild(el);
-    // форсируем рефлоу, чтобы анимация появления гарантированно проигралась
     void el.offsetWidth;
     el.classList.add('appear');
 

@@ -9,7 +9,7 @@ function detectDefaultLang() {
             const envLang = bridge.getEnvLanguage();
             if (envLang === 'ru' || envLang === 'en') return envLang;
         }
-    } catch (e) { /* ignore */ }
+    } catch (e) { }
     return 'ru';
 }
 
@@ -17,7 +17,7 @@ function loadStoredLang() {
     try {
         const saved = localStorage.getItem(LANG_STORAGE_KEY);
         if (saved === 'ru' || saved === 'en') return saved;
-    } catch (e) { /* ignore */ }
+    } catch (e) { }
     return null;
 }
 
@@ -31,7 +31,7 @@ export function setLang(lang) {
     if (lang !== 'ru' && lang !== 'en') return;
     if (lang === currentLang) return;
     currentLang = lang;
-    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) { }
     document.documentElement.lang = lang;
     listeners.forEach(cb => cb(lang));
 }
